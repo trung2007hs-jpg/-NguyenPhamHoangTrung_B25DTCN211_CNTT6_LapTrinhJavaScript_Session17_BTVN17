@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>b3</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5efe6;
+        }
+
+        .container {
+            width: 600px;
+            margin: auto;
+        }
+
+        .header {
+            background: #d43030;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        /* FORM ADD */
+        .add-box {
+            background: #fefde8;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .add-box input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .add-box button {
+            padding: 12px 20px;
+            border: none;
+            background: #f67d01;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .add-box button:hover {
+            background: #ff8000;
+        }
+
+        .list {
+            background: white;
+            padding: 20px;
+        }
+
+        .todo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .todo.pending {
+            background: #fff8e2;
+            border-left: 6px solid orange;
+        }
+
+        .todo.done {
+            background: #dff5e1;
+            border-left: 6px solid green;
+        }
+
+        .todo:hover {
+            transform: translateX(5px);
+            box-shadow: 4px 4px 8px gainsboro;
+        }
+
+        .task-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task.done {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid #aaa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .circle.done {
+            background: green;
+            border-color: green;
+            color: white;
+        }
+
+        .status {
+            color: #777;
+            font-style: italic;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #f4f4f4;
+            border-radius: 0 0 10px 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Chuẩn bị Tết Nguyên Đán</h2>
+        </div>
+        <!-- INPUT ADD -->
+        <div class="add-box">
+            <input id="taskInput" type="text" placeholder="Nhập công việc mới...">
+            <button id="addBtn">Thêm</button>
+        </div>
+        <div id="todoList" class="list"></div>
+        <div class="footer">
+            Dữ liệu lưu bằng localStorage • Refresh để kiểm tra
+        </div>
+    </div>
+    <script>
+        const initialTodos = [
+            { id: 1, task: "Mua bánh chưng", done: false },
+            { id: 2, task: "Dọn nhà đón Tết", done: false },
+            { id: 3, task: "Gói bánh chưng", done: false },
+            { id: 4, task: "Trang trí nhà cửa bằng hoa mai, hoa đào", done: false },
+            { id: 5, task: "Mua phong bao lì xì", done: false },
+            { id: 6, task: "Chuẩn bị mâm ngũ quả", done: false },
+        ];
+        const todoList = document.getElementById("todoList");
+        const taskInput = document.getElementById("taskInput");
+        const addBtn = document.getElementById("addBtn");
+        let todos = JSON.parse(localStorage.getItem("myTodos")) || initialTodos;
+        function saveData() {
+            localStorage.setItem("myTodos", JSON.stringify(todos));
+        }
+        function renderTodos() {
+            todoList.innerHTML = "";
+            todos.forEach(todo => {
+                const div = document.createElement("div");
+                div.className = `todo ${todo.done ? "done" : "pending"}`;
+                div.innerHTML = `
+                    <div class="task-wrapper">
+                        <div class="circle ${todo.done ? "done" : ""}">
+                            ${todo.done ? "✔" : ""}
+                        </div>
+                        <div class="task ${todo.done ? "done" : ""}">
+                            ${todo.task}
+                        </div>
+                    </div>
+                    <div class="status">
+                        ${todo.done ? "Đã làm" : "Chưa làm"}
+                    </div>
+                `;
+                div.addEventListener("click", () => {
+                    todo.done = !todo.done;
+                    saveData();
+                    renderTodos();
+                });
+
+                todoList.appendChild(div);
+            });
+        }
+        // THÊM TASK
+        function addTask() {
+            let value = taskInput.value.trim();
+
+            if (value === "") {
+                alert("Không được để trống!");
+                return;
+            }
+
+            let newTask = {
+                id: Date.now(),
+                task: value,
+                done: false
+            };
+            todos.push(newTask);
+            saveData();
+            renderTodos();
+            taskInput.value = "";
+        }
+        // Click button
+        addBtn.addEventListener("click", addTask);
+        // Nhấn Enter
+        taskInput.addEventListener("keypress", function (e) {
+            if (e.key === "Enter") {
+                addTask();
+            }
+        });
+        renderTodos();
+    </script>
+</body>
+</html>

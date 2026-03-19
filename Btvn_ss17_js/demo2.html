@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Danh Sách Sản Phẩm Chợ Tết</h1>
+    <ul id="product-list">
+    </ul>
+    <form id="product-form">
+        <input type="text" id="product-name" placeholder="Tên sản phẩm">
+        <input type="number" id="product-price" placeholder="Giá (VND)">
+        <button type="submit" onclick="handleAddProduct(event)">Thêm Sản Phẩm</button>
+    </form>
+    <script>
+        // localStorage.clear();
+        // localStorage.removeItem("");
+        const products = JSON.parse(localStorage.getItem("products")) || [];
+        // localStorage.setItem("product", JSON.stringify(products));
+
+
+        function renderProducts() {
+            let productlistElement = document.getElementById('product-list');
+            productlistElement.innerHTML = ""
+            products.forEach((product, index, array) => {
+                productlistElement.innerHTML += `<li>
+                    <div class="product">
+                        <p>Tên sản phẩm: ${product.name}</p>
+                        <p>Giá: ${product.price}</p>
+                    </div>
+                </li>`;
+            })
+        }
+        function handleAddProduct(event) {
+            event.preventDefault();
+            let nameInput = document.getElementById("product-name");
+            let priceInput = document.getElementById("product-price");
+            let newProductName = nameInput.value;
+            let newProductPrice = +priceInput.value;
+            let newProduct;
+            //cách ngắn nhất
+            // let newProduct = {
+            //     id: products.length != 0 ? products[products.length -1] .id +1,
+            //     name: newProductName,
+            //     price: newProductPrice
+            // }
+            // console.log(newProductName, newProductPrice);
+            if (products.length !== 0) {
+                newProduct = {
+                    id: products[products.length -1] .id +1,
+                    name: newProductName,
+                    price: newProductPrice
+                }
+            } else {
+                let newProduct = {
+                    id: 1,
+                    name: newProductName,
+                    price: newProductPrice
+                }
+            }
+            products.push(newProduct);
+            renderProducts();
+            console.log(newProductName, newProductPrice); 
+        }
+        renderProducts();
+    </script>
+</body>
+</html>

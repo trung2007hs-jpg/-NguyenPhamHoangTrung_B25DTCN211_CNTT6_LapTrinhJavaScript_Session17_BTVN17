@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Danh Sách Sản Phẩm Chợ Tết</h1>
+    <ul id="product-list">
+    </ul>
+    <form id="product-form">
+        <input type="text" id="product-name" placeholder="Tên sản phẩm">
+        <input type="number" id="product-price" placeholder="Giá (VND)">
+        <button type="submit" onclick="handleAddProduct(event)">Thêm Sản Phẩm</button>
+    </form>
+    <script>
+        let products = [
+            { id: 1, name: "Bánh Chưng", price: 150000, img: "/img/banhchung.webp" },
+            { id: 2, name: "Giò Lụa", price: 180000, img: "/img/giolua.jpg" },
+            { id: 3, name: "Cành Đào", price: 500000, img: "/img/canhdao.webp" },
+            { id: 4, name: "Mứt Tết", price: 120000, img: "/img/muttet.webp" },
+            { id: 5, name: "Lì Xì (Tệp)", price: 20000, img: "/img/lixi.webp" },
+            { id: 6, name: "Dưa Hấu", price: 60000, img: "/img/duahau.jpg" }
+        ];
+
+        // localStorage.setItem("product", JSON.stringify(products));
+        // localStorage.clear();
+        // localStorage.removeItem("");
+
+        function renderProducts() {
+            let productlistElement = document.getElementById('product-list');
+            productlistElement.innerHTML = ""
+            products.forEach((product, index, array) => {
+                productlistElement.innerHTML += `<li>
+                    <div class="product">
+                        <p>Tên sản phẩm: ${product.name}</p>
+                        <p>Giá: ${product.price}</p>
+                        <button>Sửa</button>
+                        <button onclick="handleDeleteProduct(${product.id})">Xóa</button>
+                    </div>
+                </li>`;
+            })
+        }
+        function handleAddProduct(event) {
+            event.preventDefault();
+            let nameInput = document.getElementById("product-name");
+            let priceInput = document.getElementById("product-price");
+            let newProductName = nameInput.value;
+            let newProductPrice = +priceInput.value;
+            let newProduct;
+            //cách ngắn nhất
+            // let newProduct = {
+            //     id: products.length != 0 ? products[products.length -1] .id +1,
+            //     name: newProductName,
+            //     price: newProductPrice
+            // }
+            // console.log(newProductName, newProductPrice);
+            if (products.length !== 0) {
+                newProduct = {
+                    id: products[products.length -1] .id +1,
+                    name: newProductName,
+                    price: newProductPrice
+                }
+            } else {
+                let newProduct = {
+                    id: 1,
+                    name: newProductName,
+                    price: newProductPrice
+                }
+            }
+            products.push(newProduct);
+            renderProducts();
+            console.log(newProductName, newProductPrice); 
+        }
+        function handleDeleteProduct(id) {
+            let result = confirm("Bạn muốn xóa");
+            if (result) {
+                products = products.filter((product) => product.id !== id);
+                console.log("Xóa sản phẩm", id);
+                localStorage.setItem("products", JSON.stringify(products));
+                renderProducts();
+            } else {
+                return;
+            }
+        }
+        renderProducts();
+    </script>
+</body>
+</html>

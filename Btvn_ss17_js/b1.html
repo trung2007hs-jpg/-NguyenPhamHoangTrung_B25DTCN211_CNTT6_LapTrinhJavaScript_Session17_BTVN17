@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>b1</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5efe6;
+        }
+
+        .container {
+            width: 600px;
+            margin: auto;
+        }
+
+        .header {
+            background: #d43030;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .list {
+            background: white;
+            padding: 20px;
+        }
+
+        .todo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff8e2;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 6px solid orange;
+            border-radius: 10px;
+            transition: all 0.5s ease;
+        }
+
+        .todo:hover {
+            transform: translateX(5px);
+            box-shadow: 4px 4px 8px gainsboro;
+        }
+
+        .task {
+            font-size: 18px;
+        }
+
+        .status {
+            color: #777;
+            font-style: italic;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #f4f4f4;
+            border-radius: 0 0 10px 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Chuẩn bị Tết Nguyên Đán</h2>
+            <p>Danh sách việc cần làm</p>
+        </div>
+        <div id="todoList" class="list"></div>
+        <div class="footer">
+            Đã lưu vào localStorage lần đầu tiên • Refresh trang để kiểm tra
+        </div>
+    </div>
+    <script>
+        const todos = [
+            { id: 1, task: "Mua bánh chưng", done: false },
+            { id: 2, task: "Dọn nhà đón Tết", done: false },
+            { id: 3, task: "Gói bánh chưng", done: false },
+            { id: 4, task: "Trang trí nhà cửa", done: false },
+        ];
+        const todoList = document.getElementById("todoList");
+        function renderTodos(arr) {
+            todoList.innerHTML = "";
+            arr.forEach(todo => {
+                let div = document.createElement("div");
+                div.className = "todo";
+                div.innerHTML = `
+                    <span class="task">🌸 ${todo.task}</span>
+                    <span class="status">${todo.done ? "Đã làm" : "Chưa làm"}</span>`;
+                todoList.appendChild(div);
+            });
+        }
+        let data = localStorage.getItem("myTodos");
+        if (!data) {
+            renderTodos(todos);
+            localStorage.setItem("myTodos", JSON.stringify(todos));
+        } else {
+            let savedTodos = JSON.parse(data);
+            renderTodos(savedTodos);
+        }
+    </script>
+</body>
+</html>

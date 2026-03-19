@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let songs = [
+            { id: 1, title: "Nơi này có anh", artist: "Sơn Tùng MTP", duration: 4.1 },
+            { id: 2, title: "Hãy trao cho anh", artist: "Sơn Tùng MTP", duration: 4.5 },
+            { id: 3, title: "Bước qua nhau", artist: "Vũ", duration: 3.9 },
+            { id: 4, title: "Lạc trôi", artist: "Sơn Tùng MTP", duration: 4.0 },
+        ];
+        function showListSong() {  
+            let listStudent = "===== DANH SÁCH BÀI HÁT =====\n";
+            if (songs.length === 0) {
+                alert("Danh sách trống");
+            }
+            songs.forEach(value => {
+                listStudent = listStudent + `ID: ${value.id} | Tiêu đề: ${value.title} | Ca sĩ: ${value.artist} | Thời lượng: ${value.duration} phút\n`
+            });
+            alert(listStudent);
+        }
+        function addnewSong() {
+            let id = +prompt("Nhập id:");
+            if (songs.some(s => s.id === id)) {
+                console.log("ID đã tồn tại");
+                return;
+            }
+            if (isNaN(id)) {
+                console.log("ID phải là số");
+                return;
+            }
+            let title = prompt("Nhập tiêu đề:");
+            if (!title || title.trim() === "") {
+                console.log("Không dược trống");
+                return;
+            }
+            let artist = prompt("Nhập tác giả:");
+            if (!artist || artist.trim() === "") {
+                console.log("Không dược trống");
+                return;
+            }
+            let duration = +prompt("Nhập thời lường(phút):");
+            if (isNaN(duration)) {
+                console.log("Thời lượng phải là số");
+                return;
+            }
+            songs.push({
+                id,
+                title,
+                artist,
+                duration
+            });
+        }
+        function editSong() {
+            let id = +prompt("Nhập id sửa");
+            let song = songs.find(s => s.id === id);
+            if (isNaN(id)) {
+                console.log("ID phải là số");
+                return;
+            }
+            if (!id) {
+                console.log("Không tìm thấy bài có ID", id);
+                return;
+            }
+            song.title = prompt("Nhập tiêu đề");
+            if (!song.title || song.title.trim() === "") {
+                console.log("Không dược trống");
+                return;
+            }
+            song.title = prompt("Nhập tác giả");
+            if (!song.artist || song.artist.trim() === "") {
+                console.log("Không dược trống");
+                return;
+            }
+            song.duration = +prompt("Nhập thời lường(phút):");
+            if (isNaN(song.duration)) {
+                console.log("Thời lượng phải là số");
+                return;
+            }
+            console.log("Cập nhật thành công");
+        }
+        function deleteSong() {
+            let id = +prompt("Nhập id");
+            let index = songs.findIndex(s => s.id === id);
+            if (index === -1) {
+                console.log("Không tìm thấy bài có id", id);
+                return;
+            }
+            let input = confirm("Bạn muốn xóa");
+            if (input) {
+                songs.splice(index, 1);
+                alert("Đã xóa");
+                return;
+            } else {
+                console.log("Đã hủy xóa");
+                return;
+            }
+        }
+        function softById() {
+            songs.sort((a, b) => {
+                return a.id - b.id;
+            });
+            showListSong();
+            console.log("Đã sắp xếp thành công");
+        }
+        function softByTitle() {
+            songs.sort((a, b) => {
+                return a.title.localeCompare(b.title);
+            });
+            showListSong();
+            console.log("Đã sắp xếp thành công");
+        }
+        function filterSongLongDuration() {
+            let filtered = songs.filter(s => s.duration >= 4.0);
+            if (filtered.length === 0) {
+                console.log("KHông tìm thấy bài nào trên 4 min");
+                return;
+            } else {
+                console.log(`Có ${filtered.length} bài trên 4 phút`);
+            }
+        }
+    let choice;
+    do {
+        choice= prompt(`=== SONGS ===
+1. Thêm
+2. In
+3. Sửa
+4. Xóa
+5. Xếp theo id
+6. Xếp theo tên
+7. Lọc bài (>= 4 min)
+0. Thoát
+Nhập lựa chọn: 
+        `)
+        switch (choice) {
+            case "1":
+                addnewSong()
+                break;
+            case "2":
+                showListSong()
+                break;
+            case "3":
+                editSong()
+                break;
+            case "4":
+                deleteSong()
+                break;
+            case "5":
+                softById()
+                break;
+            case "6":
+                softByTitle()
+                break;
+            case "7":
+                filterSongLongDuration()
+                break;
+            case "0":
+                console.log("Tạm biệt!");
+                break;
+            default:
+                console.log("Chọn lại");
+                break;
+        }
+    } while(choice !== "0");
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let students = [
+            {id: 1, name: "Nguyễn Văn A", email: "nguyenvana123@gmail.com", score: 7.8},
+            {id: 2, name: "Nguyễn Thị B", email: "nguyenthi456@hmail.com", score: 8.2},
+            {id: 3, name: "Lê Thị C", email: "lethic780@gmail.com", score: 9.4},
+            {id: 4, name: "Hoàng Văn D", email: "hoangvand123@gmail.com", score: 4.9},
+            {id: 5, name: "Phạm Thị E", email: "phamthie456@gmail.com", score: 3.5},
+        ]
+        function showListStudent() {
+            let listStudent = "==== DANH SÁCH SINH VIÊN ====\n";
+            students.forEach(p => {
+                listStudent += `ID: ${p.id} | Tên: ${p.name} | Email: ${p.email} | Điểm: ${p.score}\n`
+            });
+            console.log(listStudent);
+        }
+        function filterHighScore() {
+            let highScore = students.filter(p => p.score >= 8.0);
+            if (highScore.length === 0) {
+                console.log("Không có sinh viên nào trên 8đ");
+                return;
+            } else {
+                console.log(`Có ${highScore.length} sinh viên trên 8đ`);
+            }
+        }
+
+        let choice;
+        do {
+            choice = prompt(`==== QUẢN LÝ SINH VIÊN ====
+1.In
+2.Lọc>8
+3.Lọc<5   
+4.Lọc top 3 thấp nhất 
+0.Thoát       
+            `)
+            switch (key) {
+                case "1":
+                    showListStudent();
+                    break;
+                case '2':
+                    filterHighScore();
+                    break;
+                default:
+                    break;
+            }
+        } while(choice !== "0")
+    </script>
+</body>
+</html>
